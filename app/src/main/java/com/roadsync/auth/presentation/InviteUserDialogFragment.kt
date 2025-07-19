@@ -34,6 +34,12 @@ class InviteUserDialogFragment : DialogFragment() {
     private lateinit var inviteCode: String
     private lateinit var invitedUserIds: Set<String>
 
+    override fun onStart() {
+        super.onStart()
+        dialog?.window?.setBackgroundDrawableResource(android.R.color.transparent)
+    }
+
+
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?

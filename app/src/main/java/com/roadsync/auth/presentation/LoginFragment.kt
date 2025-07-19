@@ -140,6 +140,7 @@ class LoginFragment : Fragment() {
 
     private fun setupClicks() {
         binding.apply {
+
             loginButton.setOnClickListener {
                 loginUser()
             }

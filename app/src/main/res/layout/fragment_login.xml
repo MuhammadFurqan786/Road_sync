@@ -117,6 +117,7 @@
                 android:text="@string/login"
                 android:textColor="@color/white" />
 
+
             <androidx.appcompat.widget.AppCompatTextView
                 android:id="@+id/forgotPassword"
                 style="@style/TextAppearance.AppCompat.Small"

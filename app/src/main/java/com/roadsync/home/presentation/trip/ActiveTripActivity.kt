@@ -165,7 +165,7 @@ class ActiveTripActivity : AppCompatActivity(), OnMapReadyCallback {
 
     private fun checkDeviation(currentLatLng: LatLng) {
         val distance = distanceFromLine(startLatLng!!, endLatLng!!, currentLatLng)
-        if (distance > 50) {
+        if (distance > 20) {
             val currentTime = System.currentTimeMillis()
             if (currentTime - lastDeviationTime > deviationCooldownMillis) {
                 lastDeviationTime = currentTime
@@ -173,7 +173,9 @@ class ActiveTripActivity : AppCompatActivity(), OnMapReadyCallback {
                 viewModel.saveNotificationToFirebase(
                     tripId,
                     FirebaseAuth.getInstance().currentUser?.uid.toString(),
-                    "$currentUserName is deviating from route"
+                    "User is deviating from route",
+                    "$currentUserName is deviating from route",
+                    "",
                 )
             }
         }

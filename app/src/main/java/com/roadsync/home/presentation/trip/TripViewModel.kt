@@ -46,6 +46,9 @@ import com.roadsync.auth.model.Participant
 import com.roadsync.auth.model.User
 import com.roadsync.home.models.NotificationDataModel
 import com.roadsync.home.models.Trip
+import com.roadsync.home.presentation.notification.NotificationRepository.sendNotification
+import com.roadsync.home.presentation.notification.NotificationUtils
+import com.roadsync.utils.GlobalKeys
 
 class TripViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -445,8 +448,9 @@ class TripViewModel(application: Application) : AndroidViewModel(application) {
                                 "$userName has moved more than 1 km away from the group!"
                             }
 
+                            val title = if (entered) "User is Inside GeoFence" else "User is Outside Geofence"
                             // Notify others
-                            saveNotificationToFirebase(tripKey, userId, message)
+                            saveNotificationToFirebase(tripKey, userId,title, message,"")
 
                             // Update last notification time
                             lastNotificationTime = currentTime
@@ -460,11 +464,12 @@ class TripViewModel(application: Application) : AndroidViewModel(application) {
             })
     }
 
-
     fun saveNotificationToFirebase(
         tripId: String,
         senderId: String,
-        message: String
+        title: String = "",
+        body: String,
+        inviteCode: String = ""
     ) {
         val timestamp = System.currentTimeMillis()
 
@@ -473,26 +478,26 @@ class TripViewModel(application: Application) : AndroidViewModel(application) {
                 override fun onDataChange(snapshot: DataSnapshot) {
                     for (userSnap in snapshot.children) {
                         val userId = userSnap.key ?: continue
-                        if (userId == senderId) continue
+                        if (userId == senderId) continue  // Skip sender
 
-                        val notificationData = mapOf(
-                            "message" to message,
-                            "timestamp" to timestamp,
-                            "from" to senderId,
-                            "tripId" to tripId,
-                            "read" to false
+                        val notificationData = NotificationDataModel(
+                            type = GlobalKeys.NOTIFY,
+                            title = title,
+                            body = body,
+                            tripId = tripId,
+                            inviteCode = inviteCode,
+                            timestamp = timestamp,
                         )
-
-                        db.child("users").child(userId)
-                            .child("notifications")
-                            .push()
-                            .setValue(notificationData)
+                        sendNotification(userId, notificationData)
                     }
                 }
 
-                override fun onCancelled(error: DatabaseError) {}
+                override fun onCancelled(error: DatabaseError) {
+                    Log.e("TripViewModel", "Failed to save notification: ${error.message}")
+                }
             })
     }
+
 
     fun listenForNotifications() {
         val userId = FirebaseAuth.getInstance().currentUser?.uid ?: return
@@ -501,7 +506,6 @@ class TripViewModel(application: Application) : AndroidViewModel(application) {
             .addChildEventListener(object : ChildEventListener {
                 override fun onChildAdded(snapshot: DataSnapshot, previousChildName: String?) {
                     val data = snapshot.getValue(NotificationDataModel::class.java) ?: return
-
                     showLocalNotification(data.body)
                     Log.d("Notification", "New unread notification: ${data.body}")
                     // Optionally mark as read

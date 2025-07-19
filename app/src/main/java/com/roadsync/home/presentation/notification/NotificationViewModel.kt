@@ -13,6 +13,7 @@ class NotificationViewModel : ViewModel() {
 
     private val notificationList = mutableListOf<NotificationDataModel>()
 
+
     fun startListening(userId: String) {
         // Clear existing notifications when starting the listener to avoid duplication
         notificationList.clear()
