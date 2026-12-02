@@ -56,7 +56,7 @@
 
         <meta-data
             android:name="com.google.android.geo.API_KEY"
-            android:value="AIzaSyAlT_fm5x5NLOan7OWKGMG_taLHhaQ01ko" />
+            android:value="${MAPS_API_KEY}" />
 
         <service
             android:name=".utils.MyFirebaseMessagingService"

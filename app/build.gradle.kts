@@ -5,11 +5,24 @@ plugins {
     id("kotlin-parcelize")
 }
 
+import java.util.Properties
+
+// Reads the Maps key from local.properties (gitignored) or the environment,
+// so it is never committed. CI supplies it as MAPS_API_KEY.
+val mapsApiKey: String = run {
+    val f = rootProject.file("local.properties")
+    val p = Properties().apply { if (f.exists()) f.inputStream().use(::load) }
+    p.getProperty("MAPS_API_KEY") ?: System.getenv("MAPS_API_KEY") ?: ""
+}
+
 android {
     namespace = "com.roadsync"
     compileSdk = 35
 
     defaultConfig {
+        buildConfigField("String", "MAPS_API_KEY", "\"$mapsApiKey\"")
+        manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
+
         applicationId = "com.roadsync"
         minSdk = 24
         targetSdk = 35
@@ -37,6 +50,7 @@ android {
     }
 
     buildFeatures{
+        buildConfig = true
         viewBinding = true
     }
 }

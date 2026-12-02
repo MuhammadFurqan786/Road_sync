@@ -52,6 +52,7 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 import java.net.URL
 import kotlin.math.sqrt
+import com.roadsync.BuildConfig
 
 class ActiveTripActivity : AppCompatActivity(), OnMapReadyCallback {
     private lateinit var binding: ActivityActiveTripBinding
@@ -71,7 +72,7 @@ class ActiveTripActivity : AppCompatActivity(), OnMapReadyCallback {
     private lateinit var helper: PreferenceHelper
     private var lastDeviationTime: Long = 0
     private val deviationCooldownMillis = 60 * 3000
-    private val apiKey = "AIzaSyAlT_fm5x5NLOan7OWKGMG_taLHhaQ01ko"
+    private val apiKey = BuildConfig.MAPS_API_KEY
 
 
     override fun onCreate(savedInstanceState: Bundle?) {

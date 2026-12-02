@@ -13,3 +13,11 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# Secrets — never commit these
+local.properties
+secrets.properties
+app/google-services.json
+*.jks
+*.keystore
+key.properties
