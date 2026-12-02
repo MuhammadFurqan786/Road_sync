@@ -41,11 +41,15 @@ Gradle, so it never enters version control.
 
 ## Note on history
 
-An earlier revision of this repo had a Maps API key hardcoded in the source.
-It has been removed from the working tree and that key has been revoked — but
-it is still reachable in the git history, as anything committed always is.
-The current key is supplied through `local.properties` and is not in this
-repository.
+An earlier revision of this repo had a Maps API key hardcoded in the manifest
+and in `ActiveTripActivity`. It has been removed from the working tree, and the
+build now reads the key from `local.properties`, so nothing secret is committed
+going forward.
+
+It is still reachable in the git history, as anything once committed always is.
+The key belongs to a Firebase project I no longer have access to, so I cannot
+revoke it myself — the project owner has been made aware. Do not rely on
+anything in this repository's history as a working credential.
 
 ## Licence
 
